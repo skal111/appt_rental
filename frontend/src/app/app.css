@@ -1,0 +1,7 @@
+.site-header {
+  background: rgb(255 255 255 / 80%);
+  backdrop-filter: blur(10px);
+}
+.site-title { color: #4338ca; }
+.skip-link { position: absolute; left: -999px; z-index: 1030; }
+.skip-link:focus { left: 0.5rem; top: 0.5rem; background: #fff; padding: 0.5rem 1rem; border-radius: 0.5rem; }

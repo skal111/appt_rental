@@ -1,0 +1,88 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Theme: Bootstrap 5.3 variables, overridden for a softer, modern look. System fonts only (no third-party font requests). */
+:root {
+  --bs-primary: #4f46e5;
+  --bs-primary-rgb: 79, 70, 229;
+  --bs-link-color: #4338ca;
+  --bs-link-color-rgb: 67, 56, 202;
+  --bs-link-hover-color: #3730a3;
+  --bs-body-bg: #f5f6fb;
+  --bs-body-color: #1e2235;
+  --bs-body-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --bs-border-radius: 0.75rem;
+  --bs-border-radius-lg: 1rem;
+  --bs-border-color: #e3e6f0;
+  --app-shadow: 0 1px 2px rgb(30 34 53 / 6%), 0 8px 24px rgb(30 34 53 / 6%);
+  --app-radius-card: 1rem;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(60rem 30rem at 10% -10%, rgb(79 70 229 / 10%), transparent 60%),
+    radial-gradient(50rem 28rem at 100% 0, rgb(14 165 233 / 10%), transparent 60%), var(--bs-body-bg);
+  background-attachment: fixed;
+}
+
+.btn-primary {
+  --bs-btn-bg: #4f46e5;
+  --bs-btn-border-color: #4f46e5;
+  --bs-btn-hover-bg: #4338ca;
+  --bs-btn-hover-border-color: #4338ca;
+  --bs-btn-active-bg: #3730a3;
+  --bs-btn-active-border-color: #3730a3;
+  --bs-btn-disabled-bg: #4f46e5;
+  --bs-btn-disabled-border-color: #4f46e5;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgb(79 70 229 / 30%);
+}
+.btn-primary:disabled {
+  box-shadow: none;
+}
+
+/* Toggle groups whose buttons share the width equally, whatever their text (Bootstrap sizes them to the text). */
+.btn-group-equal > .btn {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.card {
+  border-radius: var(--app-radius-card);
+  box-shadow: var(--app-shadow);
+  border-color: transparent;
+}
+.card-header {
+  background: transparent;
+  border-bottom-color: var(--bs-border-color);
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  padding: 0.65rem 0.9rem;
+}
+.form-control:focus,
+.form-check-input:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 0.25rem rgb(79 70 229 / 18%);
+}
+.form-check-input:checked {
+  background-color: #4f46e5;
+  border-color: #4f46e5;
+}
+.form-check-input {
+  cursor: pointer;
+}
+
+/* Marker for required fields. Hidden from assistive tech: the control carries the `required` attribute. */
+.required-mark {
+  color: #dc2626;
+  margin-inline-start: 0.2rem;
+  font-weight: 700;
+}
+.field-error {
+  color: #b91c1c;
+  font-size: 0.875rem;
+  margin: 0.35rem 0 0;
+}

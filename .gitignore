@@ -1,0 +1,48 @@
+*.js
+*.d.ts
+# Source file, not build output (CloudFront Function, task 6.1).
+!infra/lib/frontend/spa-rewrite.js
+node_modules
+
+# CDK asset staging directory
+.cdk.staging
+cdk.out
+
+
+# .kiro is ignored by default; specific agent configuration is tracked below.
+.kiro/*
+!.kiro/hooks/
+!.kiro/settings/
+.kiro/steering/.ash/
+!.kiro/steering/
+!.kiro/specs/
+
+.coverage
+coverage.xml
+htmlcov/
+cdk.out/
+tmp/
+.gitattributes
+
+# Scan output is machine-local; the scanner configuration is shared.
+.protoshield/*
+!.protoshield/config.yaml
+.ash/*
+.holmes/
+.bandit
+
+
+frontend/dist
+# Local dev server only: values from the deployed dev stack, never committed.
+frontend/local
+frontend/proxy.conf.json
+.playwright-mcp
+.angular
+coverage
+.env*
+
+# Build output and logs (tsc also writes *.js.map next to the ignored *.js).
+dist/
+*.log
+# Written by frontend/scripts/build-photos.mjs before every build.
+frontend/src/app/showcase/showcase-data.generated*

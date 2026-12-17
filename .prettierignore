@@ -1,0 +1,5 @@
+**/dist
+**/.angular
+**/coverage
+**/cdk.out
+**/node_modules

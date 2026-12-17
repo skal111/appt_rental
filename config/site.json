@@ -1,0 +1,81 @@
+{
+  "rentChf": 1950,
+  "chargesChf": 150,
+  "rooms": 3,
+  "surfaceM2": 61,
+  "incomeMultiplier": 3,
+  "retentionDays": 180,
+  "budgetCapUsd": 50,
+  "aiSpendCapUsd": 20,
+  "maxPagesPerDocument": 5,
+  "bedrockPrices": { "inputPer1k": 0.003, "outputPer1k": 0.015 },
+  "bedrockInferenceProfileId": "eu.anthropic.claude-sonnet-4-5-20250929-v1:0",
+  "siteDomain": "apartment.example.ch",
+  "appShortName": "apt_rental",
+  "tenantEmail": "tenant@example.com",
+  "tenantLang": "fr",
+  "requiredDocuments": [
+    {
+      "id": "application-form",
+      "scope": "household",
+      "label": { "fr": "Formulaire de candidature", "en": "Application form" },
+      "description": {
+        "fr": "Formulaire de candidature de la régie, rempli et signé. Un seul par candidature, au nom de chaque candidat·e",
+        "en": "The property manager's application form, completed and signed. One per application, naming each applicant"
+      },
+      "acceptedTypes": ["application/pdf"],
+      "maxFiles": 1
+    },
+    {
+      "id": "payslips",
+      "scope": "party",
+      "label": { "fr": "Fiches de salaire", "en": "Payslips" },
+      "description": {
+        "fr": "Les trois dernières fiches de salaire, en un fichier ou trois. En couple, au moins l'un·e de vous",
+        "en": "The last three payslips, as one file or three. As a couple, at least one of you"
+      },
+      "acceptedTypes": ["application/pdf"],
+      "maxFiles": 3
+    },
+    {
+      "id": "identity",
+      "scope": "party",
+      "label": { "fr": "Pièce d'identité", "en": "Identity document" },
+      "description": {
+        "fr": "Passeport, carte d'identité ou permis de séjour",
+        "en": "Passport, identity card or residence permit"
+      },
+      "acceptedTypes": ["application/pdf"],
+      "maxFiles": 1
+    },
+    {
+      "id": "non-prosecution",
+      "scope": "party",
+      "label": {
+        "fr": "Extrait de l'office des poursuites",
+        "en": "Debt enforcement register extract"
+      },
+      "description": {
+        "fr": "Extrait de l'office des poursuites datant de moins de trois mois",
+        "en": "Debt enforcement register extract issued less than three months ago"
+      },
+      "acceptedTypes": ["application/pdf"],
+      "maxFiles": 1
+    }
+  ],
+  "moveInDates": ["2027-02-15", "2027-03-01"],
+  "mergedPdfOrder": ["application-form", "identity", "non-prosecution", "payslips"],
+  "furnitureCatalog": [
+    { "id": "sofa", "name": { "fr": "Canapé", "en": "Sofa" }, "priceChf": 300 },
+    {
+      "id": "dining-table",
+      "name": { "fr": "Table à manger", "en": "Dining table" },
+      "priceChf": 150
+    },
+    {
+      "id": "bed-frame",
+      "name": { "fr": "Lit avec matelas", "en": "Bed frame with mattress" },
+      "priceChf": 200
+    }
+  ]
+}

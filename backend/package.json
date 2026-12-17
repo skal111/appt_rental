@@ -1,0 +1,31 @@
+{
+  "name": "@appart/backend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@appart/shared": "0.0.0",
+    "@aws-sdk/client-bedrock-runtime": "^3.1191.0",
+    "@aws-sdk/client-cloudfront": "^3.1191.0",
+    "@aws-sdk/client-dynamodb": "^3.1191.0",
+    "@aws-sdk/client-lambda": "^3.1191.0",
+    "@aws-sdk/client-s3": "^3.1191.0",
+    "@aws-sdk/client-sesv2": "^3.1191.0",
+    "@aws-sdk/client-sqs": "^3.1191.0",
+    "@aws-sdk/s3-presigned-post": "^3.1191.0",
+    "@aws-sdk/s3-request-presigner": "^3.1191.0",
+    "@aws-sdk/util-dynamodb": "^3.996.10",
+    "@cantoo/pdf-lib": "2.11.1",
+    "ulid": "^3.0.2"
+  },
+  "devDependencies": {
+    "aws-sdk-client-mock": "^4.1.0"
+  }
+}

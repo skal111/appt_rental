@@ -1,0 +1,128 @@
+<article class="showcase">
+  <section class="hero card border-0 text-white p-4 p-md-5">
+    <h1 class="display-6 fw-bold mb-0">{{ i18n.t('showcase.title') }}</h1>
+    <a class="cta btn btn-light btn-lg fw-semibold" [routerLink]="formPath">{{ i18n.t('showcase.cta') }}</a>
+  </section>
+  <section aria-labelledby="facts-title">
+    <h2 id="facts-title" class="h4 fw-bold mb-3">{{ i18n.t('showcase.facts.title') }}</h2>
+    <dl class="facts">
+      <div>
+        <dt>{{ i18n.t('showcase.facts.rent') }}</dt>
+        <dd>{{ chf(facts.rentChf) }}</dd>
+      </div>
+      <div>
+        <dt>{{ i18n.t('showcase.facts.charges') }}</dt>
+        <dd>{{ chf(facts.chargesChf) }}</dd>
+      </div>
+      <div>
+        <dt>{{ i18n.t('showcase.facts.rooms') }}</dt>
+        <dd>{{ facts.rooms }}</dd>
+      </div>
+      <div>
+        <dt>{{ i18n.t('showcase.facts.surface') }}</dt>
+        <dd>{{ facts.surfaceM2 }} m²</dd>
+      </div>
+      <div>
+        <dt>{{ i18n.t('showcase.facts.cellar') }}</dt>
+        <dd>{{ i18n.t('showcase.facts.cellarValue') }}</dd>
+      </div>
+      <div>
+        <dt>{{ i18n.t('showcase.facts.location') }}</dt>
+        <dd>{{ i18n.t('showcase.facts.locationValue') }}</dd>
+      </div>
+    </dl>
+  </section>
+  <section class="card" aria-labelledby="desc-title">
+    <div class="card-body p-4">
+    <h2 id="desc-title" class="h4 fw-bold mb-3">{{ i18n.t('showcase.description.title') }}</h2>
+    <p class="description mb-0">{{ i18n.t('showcase.description.text') }}</p>
+    </div>
+  </section>
+  <section aria-labelledby="photos-title">
+    <h2 id="photos-title" class="h4 fw-bold mb-3">{{ i18n.t('showcase.photos.title') }}</h2>
+    @for (group of groups; track group.room) {
+      <div class="room" [attr.data-room]="group.room">
+        <h3 class="h6 text-uppercase text-secondary fw-semibold mb-2">{{ roomLabel(group.room) }}</h3>
+        <ul class="gallery">
+          @for (photo of group.photos; track photo.id) {
+            <li>
+              <button
+                type="button"
+                class="thumb"
+                [attr.aria-label]="i18n.t('showcase.photos.open') + ': ' + roomLabel(group.room)"
+                (click)="open(photo)"
+              >
+                <img
+                  [src]="src(photo)"
+                  [attr.srcset]="srcset(photo)"
+                  sizes="(min-width: 48rem) 22rem, 45vw"
+                  [style.aspect-ratio]="photo.aspect"
+                  [alt]="roomLabel(group.room)"
+                  loading="lazy"
+                />
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </section>
+  <section class="apply card" aria-labelledby="apply-title">
+    <div class="card-body p-4 p-md-5">
+    <h2 id="apply-title" class="h4 fw-bold mb-3">{{ i18n.t('showcase.apply.title') }}</h2>
+    <p class="threshold mb-4">
+      {{ i18n.t('showcase.apply.threshold') }}:
+      <strong>{{ chf(facts.incomeThresholdChf) }}</strong>
+    </p>
+    <h3 class="h6 text-uppercase text-secondary fw-semibold mb-3">{{ i18n.t('showcase.apply.documents') }}</h3>
+    <ul class="documents list-group list-group-flush mb-4">
+      @for (doc of documents; track doc.id) {
+        <li class="list-group-item px-0">
+          <strong>{{ doc.label[i18n.lang()] }}</strong>
+          <span>{{ doc.description[i18n.lang()] }}</span>
+        </li>
+      }
+    </ul>
+    <a class="cta btn btn-primary btn-lg" [routerLink]="formPath">{{ i18n.t('showcase.cta') }}</a>
+    </div>
+  </section>
+  @if (current(); as photo) {
+    <div
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="roomLabel(photo.room)"
+      (click)="close()"
+    >
+      <img
+        [src]="largeSrc(photo)"
+        [alt]="roomLabel(photo.room)"
+        (click)="$event.stopPropagation()"
+      />
+      <button
+        type="button"
+        class="lb-close"
+        [attr.aria-label]="i18n.t('showcase.lightbox.close')"
+        (click)="close(); $event.stopPropagation()"
+      >
+        ×
+      </button>
+      <button
+        type="button"
+        class="lb-prev"
+        [attr.aria-label]="i18n.t('showcase.lightbox.prev')"
+        (click)="step(-1); $event.stopPropagation()"
+      >
+        ‹
+      </button>
+      <button
+        type="button"
+        class="lb-next"
+        [attr.aria-label]="i18n.t('showcase.lightbox.next')"
+        (click)="step(1); $event.stopPropagation()"
+      >
+        ›
+      </button>
+    </div>
+  }
+</article>

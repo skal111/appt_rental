@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "protoshield": {
+      "command": "protoshield",
+      "args": ["mcp"],
+      "env": {
+        "AWS_PROFILE": "default",
+        "AWS_REGION": "eu-west-1"
+      },
+      "disabled": false,
+      "autoApprove": []
+    },
+    "holmes-mcp": {
+      "command": "holmes-mcp",
+      "args": [],
+      "env": {}
+    },
+    "aws-mcp": {
+      "command": "uvx",
+      "timeout": 100000,
+      "transport": "stdio",
+      "args": ["mcp-proxy-for-aws@latest", "https://aws-mcp.us-east-1.api.aws/mcp"],
+      "env": {
+        "AWS_PROFILE": "default",
+        "AWS_REGION": "eu-west-1"
+      },
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
